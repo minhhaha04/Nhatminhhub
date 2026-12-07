@@ -4,9 +4,9 @@ print("✅ Nhatminhhub Đã Khởi Động!")
 pcall(function()
     local selectedLink
     if game.GameId == 10200395747 then
-        selectedLink = "🔗 LINK RAW gag2.lua CỦA BẠN"
+        selectedLink = "https://raw.githubusercontent.com/minhhaha04/Nhatminhhub/refs/heads/main/gag2.lua"
     else
-        selectedLink = "🔗 LINK RAW bloxfruits.lua CỦA BẠN"
+        selectedLink = "https://raw.githubusercontent.com/minhhaha04/Nhatminhhub/refs/heads/main/bloxfruits.lua"
     end
     local code = game:HttpGet(selectedLink)
     loadstring(code)()
