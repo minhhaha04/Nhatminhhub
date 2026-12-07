@@ -5,7 +5,14 @@
 
 print("✅ NhatminhHub Đã Khởi Động Thành Công!")
 
-local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/xsotarok/RobloxUI/main/UI.lua"))()
+-- === THAY LINK UI LIBRARY Ở ĐÂY BẰNG UI HOẠT ĐỘNG ===
+local Library = loadstring(game:HttpGet("LINK_UI_LIBRARY_MỚI"))()
+
+if not Library then
+    warn("❌ KHÔNG TẢI ĐƯỢC UI LIBRARY")
+    return
+end
+
 local Window = Library:CreateWindow("🍎 NHATMINH HUB")
 
 local TabMain = Window:AddTab("🏠 Trang Chủ")
