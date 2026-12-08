@@ -5,13 +5,12 @@
 
 print("✅ NhatminhHub Đã Khởi Động!")
 
--- === LƯU Ý: NẾU LINK NÀY BỊ LỖI THÌ BẠN PHẢI TÌM UI LIBRARY KHÁC THAY THẾ ===
-local success, Library = pcall(function()
-    return loadstring(game:HttpGet("https://raw.githubusercontent.com/kyomaru05/UI-Library/main/Source.lua"))()
+local success, Scarce = pcall(function()
+    return loadstring(game:HttpGet("https://raw.githubusercontent.com/holymolyaaa/Scarce-UI-lib/refs/heads/main/Scarce.lua"))()
 end)
 
-if not success or not Library then
-    warn("❌ LỖI TẢI UI LIBRARY")
+if not success or not Scarce then
+    warn("❌ LỖI TẢI SCARCE UI LIBRARY")
     game.StarterGui:SetCore("SendNotification", {
         Title = "🍎 NhatminhHub";
         Text = "Lỗi tải UI Library!";
@@ -20,29 +19,31 @@ if not success or not Library then
     return
 end
 
-local Window = Library:CreateWindow("🍎 NHATMINH HUB BLOX FRUITS")
+local Window = Scarce:CreateWindow({
+    Name = "🍎 NHATMINH HUB BLOX FRUITS"
+})
 
 -- TAB AUTO FARM
 local TabFarm = Window:AddTab("🌾 AUTO FARM")
 TabFarm:AddLabel("⚙️ Cài đặt tự động farm")
 
-TabFarm:AddToggle("Auto Farm Quái", function(value)
+TabFarm:AddToggle("Auto Farm Quái", false, function(value)
     print("Auto Farm Quái: "..tostring(value))
 end)
 
-TabFarm:AddToggle("Auto Quest", function(value)
+TabFarm:AddToggle("Auto Quest", false, function(value)
     print("Auto Quest: "..tostring(value))
 end)
 
-TabFarm:AddToggle("Auto Boss", function(value)
+TabFarm:AddToggle("Auto Boss", false, function(value)
     print("Auto Boss: "..tostring(value))
 end)
 
-TabFarm:AddToggle("Auto Elite Pirate", function(value)
+TabFarm:AddToggle("Auto Elite Pirate", false, function(value)
     print("Auto Elite Pirate: "..tostring(value))
 end)
 
-TabFarm:AddToggle("Auto Mastery", function(value)
+TabFarm:AddToggle("Auto Mastery", false, function(value)
     print("Auto Mastery: "..tostring(value))
 end)
 
@@ -50,19 +51,19 @@ end)
 local TabESP = Window:AddTab("👁️ ESP / FRUIT")
 TabESP:AddLabel("🍏 Tìm và thu hoạch trái cây")
 
-TabESP:AddToggle("ESP Trái Cây", function(value)
+TabESP:AddToggle("ESP Trái Cây", false, function(value)
     print("ESP Trái Cây: "..tostring(value))
 end)
 
-TabESP:AddToggle("ESP Người Chơi", function(value)
+TabESP:AddToggle("ESP Người Chơi", false, function(value)
     print("ESP Người Chơi: "..tostring(value))
 end)
 
-TabESP:AddToggle("ESP Quái Vật", function(value)
+TabESP:AddToggle("ESP Quái Vật", false, function(value)
     print("ESP Quái Vật: "..tostring(value))
 end)
 
-TabESP:AddToggle("Fruit Sniper", function(value)
+TabESP:AddToggle("Fruit Sniper", false, function(value)
     print("Fruit Sniper: "..tostring(value))
 end)
 
@@ -70,25 +71,30 @@ end)
 local TabRaid = Window:AddTab("🔥 AUTO RAID")
 TabRaid:AddLabel("⚔️ Cài đặt tự động raid")
 
-TabRaid:AddToggle("Auto Raid", function(value)
+TabRaid:AddToggle("Auto Raid", false, function(value)
     print("Auto Raid: "..tostring(value))
 end)
 
--- TAB KHÁC (ĐÃ CÓ CHỨC NĂNG ANTI AFK CHẠY ĐƯỢC)
+-- TAB KHÁC (Anti AFK)
 local TabOther = Window:AddTab("⚙️ CÀI ĐẶT KHÁC")
 TabOther:AddLabel("🔧 Các tùy chọn phụ")
 
 local antiAfkLoop = nil
-TabOther:AddToggle("Anti AFK", function(value)
+TabOther:AddToggle("Anti AFK", false, function(value)
+    local plr = game.Players.LocalPlayer
+    local char = plr.Character or plr.CharacterAdded:Wait()
+    local hum = char:WaitForChild("Humanoid")
     if value then
         antiAfkLoop = task.spawn(function()
             while task.wait(25) do
-                game.Players.LocalPlayer.Character.Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+                hum:ChangeState(Enum.HumanoidStateType.Jumping)
             end
         end)
         print("✅ Anti AFK ĐÃ BẬT")
     else
-        task.cancel(antiAfkLoop)
+        if antiAfkLoop then
+            task.cancel(antiAfkLoop)
+        end
         print("❌ Anti AFK ĐÃ TẮT")
     end
 end)
