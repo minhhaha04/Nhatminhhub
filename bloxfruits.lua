@@ -5,12 +5,27 @@
 
 print("✅ NhatminhHub Đã Khởi Động!")
 
-game.StarterGui:SetCore("SendNotification", {
-    Title = "🍎 NhatminhHub";
-    Text = "Khung script đã chạy thành công!";
-    Duration = 4;
-})
+-- Sử dụng UI Library phổ biến
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/kyomaru05/UI-Library/main/Source.lua"))()
 
--- ========= KHU VỰC BẠN SẼ THÊM CÁC CHỨC NĂNG SAU NÀY =========
--- Ví dụ: Auto Farm, ESP, Auto Mastery...
--- Bạn cần tự học Luau, tìm hiểu cấu trúc game Blox Fruits để viết từng chức năng
+local Window = Library:CreateWindow("🍎 NHATMINH HUB BLOX FRUITS")
+
+local TabHome = Window:AddTab("🏠 Trang Chủ")
+local TabFarm = Window:AddTab("🌾 Auto Farm")
+local TabOther = Window:AddTab("⚙️ Khác")
+
+TabHome:AddLabel("Chào mừng đến với NhatminhHub!")
+TabHome:AddButton("🔔 Kiểm tra", function()
+    game.StarterGui:SetCore("SendNotification", {
+        Title = "NhatminhHub";
+        Text = "Menu hoạt động bình thường!";
+        Duration = 3;
+    })
+end)
+
+TabFarm:AddLabel("Các chức năng Farm (Chưa kích hoạt)")
+TabFarm:AddButton("Test Auto Farm", function()
+    print("🚀 Nút Test Auto Farm đã được nhấn")
+end)
+
+TabOther:AddLabel("Cài đặt phụ")
